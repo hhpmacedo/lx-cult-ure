@@ -1,0 +1,377 @@
+{
+  "slug": "2026-W42",
+  "weekNumber": 42,
+  "year": 2026,
+  "dateRange": {
+    "start": "2026-10-12",
+    "end": "2026-10-18"
+  },
+  "introText": "A semana arranca com a floresta de Monsanto transformada em palco: o festival Silvestre volta a cruzar corpo, território e consciência ecológica numa das propostas mais singulares do outono lisboeta. Nas galerias, a fotografia domina — do monumental projeto de Keisha Scarville sobre fronteiras e identidade ao butoh fantasmagórico de Eikoh Hosoe —, enquanto Igor Jesus inaugura na Cordoaria uma nova produção escultórica com curadoria de Delfim Sardo. Para quem quer sair da bolha do centro, há música a brotar em sítios improváveis — de uma escola secundária de Arroios às cervejeiras de Marvila. E as letras ganham voz com a Noite da Literatura Ibero-americana a espalhar-se pela cidade. Boa semana.",
+  "publishedAt": "2026-10-14T11:16:10.516Z",
+  "events": [
+    {
+      "title": "\"trans-\", de Igor Jesus",
+      "category": "artes-visuais",
+      "venue": "Torreão Nascente da Cordoaria Nacional",
+      "venueNeighborhood": "Belém",
+      "dates": "17 Out – 10 Jan",
+      "status": "new",
+      "blurb": "Igor Jesus, um dos nomes mais consistentes da escultura contemporânea portuguesa, concebe peças à medida do imponente Torreão Nascente, cruzando escultura, vídeo, som e tecnologias obsoletas. Com curadoria de Delfim Sardo, é dos acontecimentos de artes visuais mais aguardados do outono — não vale a pena perder a inauguração.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/arte/trans",
+      "tags": [
+        "escultura",
+        "inauguração",
+        "arte contemporânea"
+      ],
+      "aiScore": 90,
+      "featured": true,
+      "id": "evt-082"
+    },
+    {
+      "title": "Silvestre 2026",
+      "category": "artes-performativas",
+      "venue": "Floresta de Monsanto",
+      "venueNeighborhood": "Monsanto",
+      "dates": "Até 18 Out",
+      "status": "ongoing",
+      "price": "Consultar programa",
+      "blurb": "Um festival que faz da floresta de Monsanto o seu palco e o seu tema: performances, caminhadas, danças ancestrais e conversas sobre a relação entre o corpo e o território. É daquelas experiências que nos obrigam a abrandar e a reaprender a escutar — raro, necessário e profundamente fora do circuito óbvio.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/silvestre-2026",
+      "tags": [
+        "performance",
+        "natureza",
+        "cinema",
+        "ecologia"
+      ],
+      "aiScore": 88,
+      "featured": true,
+      "id": "evt-081"
+    },
+    {
+      "title": "Noite da Literatura Ibero-americana",
+      "category": "literatura",
+      "venue": "Vários espaços de Lisboa",
+      "venueNeighborhood": "Lisboa",
+      "dates": "14–15 Out",
+      "status": "new",
+      "price": "Gratuito",
+      "blurb": "Quarenta escritores, poetas, tradutores e músicos de dez países de língua portuguesa e espanhola espalhados por vários espaços da cidade, durante duas noites. É o tipo de festival nómada e generoso que transforma a geografia da cidade num mapa literário — e quase tudo de entrada livre.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/noite-da-literatura-ibero-americana",
+      "tags": [
+        "literatura",
+        "poesia",
+        "ibero-americana",
+        "gratuito"
+      ],
+      "aiScore": 85,
+      "featured": true,
+      "id": "evt-083"
+    },
+    {
+      "title": "\"Passports\", de Keisha Scarville, na Narrativa",
+      "category": "artes-visuais",
+      "venue": "Galeria Narrativa",
+      "venueNeighborhood": "Lisboa",
+      "dates": "Até 7 Nov",
+      "status": "ongoing",
+      "blurb": "Partindo da primeira fotografia de passaporte do pai, Keisha Scarville construiu ao longo de 14 anos mais de 300 reinterpretações da mesma imagem — um trabalho premiado como Livro do Ano nos Encontros de Arles 2026. Uma reflexão lúcida e comovente sobre identidade, Estado e os mecanismos que nos definem.",
+      "criticSource": "Encontros de Arles 2026",
+      "criticQuote": "Livro do Ano nos Encontros de Arles 2026",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/arte/passports",
+      "tags": [
+        "fotografia",
+        "identidade",
+        "exposição"
+      ],
+      "aiScore": 84,
+      "featured": false,
+      "id": "evt-085"
+    },
+    {
+      "title": "\"Kamaitachi\", de Eikoh Hosoe, na Ochre",
+      "category": "artes-visuais",
+      "venue": "Galeria Ochre",
+      "venueNeighborhood": "Lisboa",
+      "dates": "Até 24 Out",
+      "status": "ongoing",
+      "blurb": "Uma série mítica de Eikoh Hosoe (1933–2024) criada com Tatsumi Hijikata, figura fundadora do butoh, fotografada nos campos do Norte do Japão. Imagens fantasmagóricas e poderosas que atravessam o corpo e a paisagem — está prestes a fechar, por isso não deixem para depois.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/arte/kamaitachi-de-eikoh-hosoe",
+      "tags": [
+        "fotografia",
+        "butoh",
+        "japão",
+        "exposição"
+      ],
+      "aiScore": 83,
+      "featured": false,
+      "id": "evt-086"
+    },
+    {
+      "title": "Imago Lisboa – Photo Festival",
+      "category": "artes-visuais",
+      "venue": "Vários espaços de Lisboa",
+      "venueNeighborhood": "Lisboa",
+      "dates": "Até 7 Fev 2027",
+      "status": "ongoing",
+      "blurb": "Da crise da habitação em Lisboa, por Gonçalo Fonseca, aos animais imaginários de Joan Fontcuberta, o Imago cobre um território temático vastíssimo e politicamente afiado. É o grande festival de fotografia da cidade e vale a pena acompanhar as suas várias frentes ao longo dos próximos meses.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/arte/imago-lisboa-photo-festival",
+      "tags": [
+        "fotografia",
+        "festival",
+        "exposição"
+      ],
+      "aiScore": 82,
+      "featured": false,
+      "id": "evt-087"
+    },
+    {
+      "title": "Música por Arroios",
+      "category": "musica-noite",
+      "venue": "Escola Secundária Luísa de Gusmão",
+      "venueNeighborhood": "Arroios",
+      "dates": "16 Out",
+      "status": "new",
+      "time": "19h",
+      "price": "Gratuito",
+      "blurb": "Um novo ciclo que leva concertos a sítios menos óbvios da freguesia — e estreia-se no pátio de uma escola secundária com o trio ruidoso Lesma e a pop torta de Falcona. A ideia de descentralizar a música e criar oportunidades fora das salas habituais merece todas as palmas. Chegar cedo.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/musica/musica-por-arroios",
+      "tags": [
+        "concerto",
+        "indie",
+        "gratuito",
+        "estreia"
+      ],
+      "aiScore": 80,
+      "featured": true,
+      "id": "evt-084"
+    },
+    {
+      "title": "Fado na Típica de Alfama",
+      "category": "musica-noite",
+      "venue": "Típica de Alfama",
+      "venueNeighborhood": "Alfama",
+      "dates": "Noites regulares",
+      "status": "ongoing",
+      "time": "A partir das 22h30",
+      "price": "Gratuito",
+      "blurb": "Esqueçam o \"fado para turistas\": aqui a coisa acontece quando os músicos chegam, sem hora marcada, numa tasca-bar onde se junta gente das redondezas. É o fado espontâneo e vivido, daqueles que teimam em resistir à Alfama domesticada. Dos segredos mais bem guardados da cidade.",
+      "criticSource": "Time Out Lisboa",
+      "criticQuote": "A espontaneidade é um dos grandes segredos da Típica de Alfama",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/gratis-em-lisboa-esta-semana",
+      "tags": [
+        "fado",
+        "autêntico",
+        "gratuito",
+        "alfama"
+      ],
+      "aiScore": 78,
+      "featured": false,
+      "id": "evt-091"
+    },
+    {
+      "title": "Festival Impacto",
+      "category": "literatura",
+      "venue": "Hub Criativo do Beato",
+      "venueNeighborhood": "Beato",
+      "dates": "Até 31 Out",
+      "status": "ongoing",
+      "blurb": "Com o tema \"ética\", este festival de ideias põe-nos a debater os dilemas do nosso tempo — do envelhecimento à desinformação, da justiça à tecnologia. Um espaço de pensamento crítico que faz falta numa cidade demasiado dada ao entretenimento fácil.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/festival-impacto",
+      "tags": [
+        "conversas",
+        "ideias",
+        "ética",
+        "festival"
+      ],
+      "aiScore": 76,
+      "featured": false,
+      "id": "evt-088"
+    },
+    {
+      "title": "Domingos gratuitos na Gulbenkian",
+      "category": "artes-visuais",
+      "venue": "Fundação Calouste Gulbenkian",
+      "venueNeighborhood": "Avenidas Novas",
+      "dates": "Todos os domingos, a partir das 14h",
+      "status": "ongoing",
+      "time": "14h–18h",
+      "price": "Gratuito",
+      "blurb": "Ao domingo à tarde a entrada é livre em toda a Fundação — e há muito para ver, de \"Xerazade. A Colecção Interminável do CAM\" a \"Diogo Pimentão. Força Transitória das Coisas\". Dos melhores programas culturais gratuitos da cidade, e dos mais civilizados para passar uma tarde.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/gratis-em-lisboa-esta-semana",
+      "tags": [
+        "exposição",
+        "gratuito",
+        "museu",
+        "domingo"
+      ],
+      "aiScore": 75,
+      "featured": false,
+      "id": "evt-093"
+    },
+    {
+      "title": "Shortcutz Lisboa, na Cossoul",
+      "category": "artes-performativas",
+      "venue": "Cossoul",
+      "venueNeighborhood": "Santos",
+      "dates": "Sessões semanais (até 24 Nov)",
+      "status": "ongoing",
+      "blurb": "A sessão semanal de curtas-metragens que é há anos um ponto de encontro para quem faz e gosta de cinema em Lisboa. Esta semana há competição nacional e um convidado especial — o MotelX —, com curtas de terror norte-americanas à mistura. Programação consistente e ambiente de comunidade.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/filmes/shortcutz-lisboa",
+      "tags": [
+        "cinema",
+        "curtas",
+        "competição"
+      ],
+      "aiScore": 72,
+      "featured": false,
+      "id": "evt-089"
+    },
+    {
+      "title": "The Lemon Twigs",
+      "category": "musica-noite",
+      "venue": "LAV — Lisboa Ao Vivo",
+      "venueNeighborhood": "Beato",
+      "dates": "21 Out",
+      "status": "new",
+      "time": "21h",
+      "price": "Desde 27€",
+      "blurb": "Os irmãos D'Addario trazem ao LAV o seu power-pop barroco e obsessivamente melódico, algures entre os Beatles e Big Star. É daqueles concertos que separam os curiosos dos verdadeiros fãs de guitarras bem tocadas — vale cada cêntimo do bilhete.",
+      "originalUrl": "https://feverup.com/m/620329",
+      "tags": [
+        "indie",
+        "power-pop",
+        "ao vivo"
+      ],
+      "aiScore": 72,
+      "featured": false,
+      "id": "evt-721"
+    },
+    {
+      "title": "Casa-Museu Amália Rodrigues",
+      "category": "musica-noite",
+      "venue": "Casa-Museu Amália Rodrigues",
+      "venueNeighborhood": "São Bento",
+      "dates": "Visitável todo o ano",
+      "status": "ongoing",
+      "price": "Desde 9€",
+      "blurb": "A casa onde a diva do fado viveu quase meio século, na Rua de São Bento, continua a ser uma peregrinação obrigatória para quem leva o fado a sério — não a versão de jantar para turistas, mas a coisa verdadeira. Os quartos, os vestidos, os retratos: tudo respira a mulher que universalizou a nossa saudade. Vai com tempo e deixa-te comover.",
+      "originalUrl": "https://feverup.com/m/101650",
+      "tags": [
+        "fado",
+        "amália",
+        "casa-museu",
+        "património"
+      ],
+      "aiScore": 72,
+      "featured": false,
+      "id": "evt-1361"
+    },
+    {
+      "title": "Oktober Festa, em Marvila",
+      "category": "musica-noite",
+      "venue": "Lisbon Beer District",
+      "venueNeighborhood": "Marvila",
+      "dates": "17 Out",
+      "status": "new",
+      "blurb": "As cervejeiras independentes de Marvila — Dois Corvos, Fermentage, Oitava Colina e Musa — juntam-se para um dia à volta da cerveja artesanal e da música ao vivo. Não é Munique, é melhor: é o bairro criativo da cidade a celebrar-se a si próprio, com concertos pelo meio.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/musica/oktober-festa",
+      "tags": [
+        "música ao vivo",
+        "cerveja artesanal",
+        "marvila"
+      ],
+      "aiScore": 70,
+      "featured": false,
+      "id": "evt-090"
+    },
+    {
+      "title": "O Lugar da Charneca",
+      "category": "artes-visuais",
+      "venue": "Bairro da Charneca, Santa Clara",
+      "venueNeighborhood": "Santa Clara",
+      "dates": "Até 1 Nov",
+      "status": "ongoing",
+      "blurb": "Mais de 500 fotografias, documentos e testemunhos reunidos por antigos e atuais moradores para contar a memória de um bairro muitas vezes esquecido nos mapas culturais da cidade. Uma exposição comunitária e afetiva que vale a deslocação até Santa Clara.",
+      "criticSource": "Time Out Lisboa",
+      "originalUrl": "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/o-lugar-da-charneca",
+      "tags": [
+        "fotografia",
+        "memória",
+        "comunidade"
+      ],
+      "aiScore": 68,
+      "featured": false,
+      "id": "evt-092"
+    },
+    {
+      "title": "Yard Act",
+      "category": "musica-noite",
+      "venue": "Capitólio — Teatro Raul Solnado",
+      "venueNeighborhood": "Parque Mayer",
+      "dates": "22 Out",
+      "status": "new",
+      "time": "21h",
+      "price": "Desde 25€",
+      "blurb": "O post-punk falado e mordaz dos britânicos Yard Act encontra no Capitólio um palco à medida da sua ironia social. Letras afiadas sobre a decadência contemporânea e uma energia ao vivo que faz esquecer que isto começou como projeto de pandemia.",
+      "originalUrl": "https://feverup.com/m/620312",
+      "tags": [
+        "post-punk",
+        "ao vivo",
+        "britânico"
+      ],
+      "aiScore": 68,
+      "featured": false,
+      "id": "evt-722"
+    },
+    {
+      "title": "Museu Nacional dos Coches",
+      "category": "artes-visuais",
+      "venue": "Museu Nacional dos Coches",
+      "venueNeighborhood": "Belém",
+      "dates": "Visitável todo o ano",
+      "status": "ongoing",
+      "price": "Desde 8€",
+      "blurb": "Uma das coleções de viaturas de gala mais extraordinárias do mundo, alojada no edifício de Paulo Mendes da Rocha que por si só justifica a viagem a Belém. O audioguia no telemóvel é prescindível — o ouro barroco destas carruagens fala por si. Clássico lisboeta que nunca desilude.",
+      "originalUrl": "https://feverup.com/m/493900",
+      "tags": [
+        "museu nacional",
+        "belém",
+        "história",
+        "barroco"
+      ],
+      "aiScore": 68,
+      "featured": false,
+      "id": "evt-1363"
+    },
+    {
+      "title": "Museu da Farmácia",
+      "category": "artes-visuais",
+      "venue": "Museu da Farmácia",
+      "venueNeighborhood": "Santos",
+      "dates": "Visitável todo o ano",
+      "status": "ongoing",
+      "price": "Desde 5€",
+      "blurb": "Um dos segredos mais bem guardados de Lisboa: uma viagem pela história da saúde e da farmácia desde o antigo Egito à China imperial, com farmácias inteiras reconstruídas peça a peça. A cinco euros, é das melhores relações qualidade-preço da cidade. Ideal para uma tarde curiosa em Santos.",
+      "originalUrl": "https://feverup.com/m/114041",
+      "tags": [
+        "museu",
+        "história",
+        "santos",
+        "curiosidade"
+      ],
+      "aiScore": 64,
+      "featured": false,
+      "id": "evt-1364"
+    }
+  ]
+}
