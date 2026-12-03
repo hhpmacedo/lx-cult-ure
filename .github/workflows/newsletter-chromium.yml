@@ -1,0 +1,35 @@
+name: Newsletter Chromium check
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/weekly-pipeline.yml'
+      - '.github/workflows/newsletter-chromium.yml'
+      - 'pipeline/package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - name: Launch Chromium without network or newsletter services
+        run: >-
+          node -e 'const {chromium} = require("playwright"); (async () => {
+          const browser = await chromium.launch();
+          try { const page = await browser.newPage(); await page.goto("about:blank"); }
+          finally { await browser.close(); }
+          })().catch(error => { console.error(error); process.exitCode = 1; });'
