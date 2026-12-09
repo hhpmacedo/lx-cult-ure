@@ -96,17 +96,33 @@ function isoDay(value: string | null | undefined): string | undefined {
   return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
 }
 
+type Effort = 'low' | 'medium' | 'high';
+
+/**
+ * One structured-output call. Streamed so a generous max_tokens is safe:
+ * models that think by default spend part of the budget before the JSON,
+ * and a tight cap truncates the answer.
+ */
 async function parseStructured<T extends z.ZodType>(
   client: Anthropic,
-  params: { model: string; maxTokens: number; prompt: string; schema: T; label: string }
+  params: {
+    model: string;
+    maxTokens: number;
+    effort: Effort;
+    prompt: string;
+    schema: T;
+    label: string;
+  }
 ): Promise<z.infer<T>> {
-  const response = await client.messages.parse({
-    model: params.model,
-    max_tokens: params.maxTokens,
-    system: CURATOR_SYSTEM_PROMPT,
-    messages: [{ role: 'user', content: params.prompt }],
-    output_config: { format: zodOutputFormat(params.schema) },
-  });
+  const response = await client.messages
+    .stream({
+      model: params.model,
+      max_tokens: params.maxTokens,
+      system: CURATOR_SYSTEM_PROMPT,
+      messages: [{ role: 'user', content: params.prompt }],
+      output_config: { effort: params.effort, format: zodOutputFormat(params.schema) },
+    })
+    .finalMessage();
 
   if (response.stop_reason === 'max_tokens') {
     throw new Error(`[curator] ${params.label}: output truncated at max_tokens`);
@@ -114,10 +130,11 @@ async function parseStructured<T extends z.ZodType>(
   if (response.stop_reason === 'refusal') {
     throw new Error(`[curator] ${params.label}: model refused the request`);
   }
-  if (!response.parsed_output) {
-    throw new Error(`[curator] ${params.label}: response did not match schema`);
+  const text = response.content.find((block) => block.type === 'text');
+  if (!text || text.type !== 'text') {
+    throw new Error(`[curator] ${params.label}: no text in response`);
   }
-  return response.parsed_output;
+  return params.schema.parse(JSON.parse(text.text));
 }
 
 /** Stage 1: discard noise and extract category, score and dates per batch. */
@@ -158,7 +175,8 @@ async function triage(
       try {
         const result = await parseStructured(client, {
           model: SONNET_MODEL,
-          maxTokens: 8000,
+          maxTokens: 32000,
+          effort: 'low',
           prompt,
           schema: TriageSchema,
           label,
@@ -378,7 +396,8 @@ export async function curateEvents(
 
   const edited = await parseStructured(client, {
     model: OPUS_MODEL,
-    maxTokens: 16000,
+    maxTokens: 64000,
+    effort: 'high',
     prompt: buildEditorPrompt({ shortlistJson, reviewsJson, weekStart, weekEnd, feedbackContext }),
     schema: EditorSchema,
     label: 'editor',
