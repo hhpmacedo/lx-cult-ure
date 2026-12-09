@@ -1,0 +1,74 @@
+{
+  "slug": "2026-W50",
+  "weekNumber": 50,
+  "year": 2026,
+  "dateRange": {
+    "start": "2026-12-07",
+    "end": "2026-12-13"
+  },
+  "introText": "Esta semana, a oferta recolhida revela sobretudo o lado mais comercial e turístico da máquina de bilhética de Lisboa — concertos à luz das velas em hotéis, experiências imersivas e brunches festivos que pouco têm a ver com a cidade real que vive e respira cultura. Da nossa vigília semanal, pouco sobrou que mereça realmente o vosso tempo e dinheiro: a esmagadora maioria são produtos de catálogo, sem autor, sem lugar, sem risco. Fizemos a triagem honesta — e preferimos avisar-vos do vazio a enchê-lo com ruído. Fiquem atentos às programações do São Luiz, da Gulbenkian, do Teatro do Bairro Alto e das galerias de Marvila, que esta recolha, infelizmente, não captou.",
+  "publishedAt": "2026-12-09T20:03:09.071Z",
+  "events": [
+    {
+      "title": "Casa-Museu Amália Rodrigues",
+      "category": "artes-visuais",
+      "venue": "Casa-Museu Amália Rodrigues",
+      "venueNeighborhood": "São Bento",
+      "dates": "Até 31 Ago",
+      "status": "ongoing",
+      "time": "10h–18h",
+      "price": "Desde 9€",
+      "blurb": "A casa onde Amália viveu quase meio século permanece congelada no tempo, com os seus xailes, mobília e memórabilia intactos — uma peregrinação quase obrigatória para quem leva o fado a sério. Longe das casas de fado para turistas, aqui há o eco verdadeiro da voz que definiu a identidade sonora de Lisboa. Vale a visita guiada para apanhar as histórias que os objectos não contam.",
+      "originalUrl": "https://feverup.com/m/101650",
+      "tags": [
+        "fado",
+        "museu",
+        "Amália",
+        "património"
+      ],
+      "aiScore": 72,
+      "featured": true,
+      "id": "evt-721"
+    },
+    {
+      "title": "Le Cabaret Rock by Custom Circus",
+      "category": "artes-performativas",
+      "venue": "Teatro Custom Café",
+      "venueNeighborhood": "Entrecampos",
+      "dates": "18–19 Dez",
+      "status": "new",
+      "price": "Desde 20€",
+      "blurb": "O Custom Circus traz um cabaret com veia rock que cruza circo contemporâneo, música e performance num formato intimista de café-teatro. É dos poucos eventos desta semana com genuína ambição de palco — vale a pena para quem gosta de ser surpreendido fora das salas convencionais.",
+      "originalUrl": "https://feverup.com/m/104482",
+      "tags": [
+        "circo contemporâneo",
+        "cabaret",
+        "performance",
+        "rock"
+      ],
+      "aiScore": 62,
+      "featured": true,
+      "id": "evt-165"
+    },
+    {
+      "title": "bdrmm",
+      "category": "musica-noite",
+      "venue": "B.Leza",
+      "venueNeighborhood": "Cais do Sodré",
+      "dates": "11 Mai",
+      "status": "new",
+      "price": "Desde 22€",
+      "blurb": "Os bdrmm, dos britânicos que levaram o shoegaze a lado nenhum — do colchão de guitarras às texturas quase electrónicas dos discos mais recentes. O B.Leza é um palco invulgar para a banda, mas essa fricção entre o espaço de matriz afro-lusófona e a parede de som inglesa promete render. Concerto a reter na agenda, ainda que a data seja já de 2027.",
+      "originalUrl": "https://feverup.com/pt/lisboa",
+      "tags": [
+        "shoegaze",
+        "ao vivo",
+        "indie",
+        "concerto"
+      ],
+      "aiScore": 62,
+      "featured": true,
+      "id": "evt-641"
+    }
+  ]
+}
