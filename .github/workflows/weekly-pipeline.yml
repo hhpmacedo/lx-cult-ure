@@ -6,9 +6,21 @@ on:
     - cron: '0 6 * * 3'
   # Manual trigger
   workflow_dispatch:
+    inputs:
+      send:
+        description: 'Send the newsletter even if the edition file did not change'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
+
+# Never run two pipelines at once: they would race on the edition commit
+# and could send the newsletter twice.
+concurrency:
+  group: weekly-pipeline
+  cancel-in-progress: false
 
 jobs:
   pipeline:
@@ -32,11 +44,6 @@ jobs:
       - name: Install Playwright browsers
         run: cd pipeline && npx playwright install chromium --with-deps
 
-      - name: Setup Managed Agents (idempotent)
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: cd pipeline && npm run agents:setup
-
       - name: Run auto pipeline
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -50,15 +57,34 @@ jobs:
         run: cd pipeline && npm run health
 
       - name: Commit new edition
+        id: commit
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add src/content/editions/
-          git diff --staged --quiet || git commit -m "Add weekly edition $(date +%Y-W%V)"
-          git push
+          if git diff --staged --quiet; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Add weekly edition $(date -u +%G-W%V)"
+            git push
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
 
+      # Only send when this run produced a new or changed edition, so a re-run
+      # cannot mail the same issue twice.
       - name: Send newsletter
+        if: steps.commit.outputs.published == 'true' || inputs.send
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
         run: npm run newsletter:send
+
+      # A silent failure means subscribers get nothing and nobody knows.
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Weekly pipeline failed: $(date -u +%G-W%V)" \
+            --body "The weekly pipeline failed and no newsletter was sent. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

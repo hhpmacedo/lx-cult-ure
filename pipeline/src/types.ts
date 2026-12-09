@@ -33,6 +33,8 @@ export interface CuratedEvent {
   venue: string;
   venueNeighborhood: string;
   dates: string;
+  startDate?: string; // YYYY-MM-DD, when known
+  endDate?: string;
   time?: string;
   price?: string;
   blurb: string;
@@ -40,6 +42,7 @@ export interface CuratedEvent {
   criticQuote?: string;
   originalUrl?: string;
   imageUrl?: string;
+  source?: string; // scraper id the event came from
   tags: string[];
   aiScore: number;
   featured: boolean;
