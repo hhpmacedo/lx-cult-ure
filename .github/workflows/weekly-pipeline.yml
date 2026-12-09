@@ -63,7 +63,11 @@ jobs:
       # Dry run: everything above ran for real, but nothing leaves this job.
       - name: Render email preview (dry run)
         if: inputs.dry_run
-        run: npm run newsletter:preview
+        run: |
+          npm run newsletter:preview
+          echo "::group::Edition JSON"
+          cat "$(ls src/content/editions/*.json | sort | tail -1)"
+          echo "::endgroup::"
 
       - name: Upload edition and preview (dry run)
         if: inputs.dry_run
