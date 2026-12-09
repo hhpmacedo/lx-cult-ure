@@ -23,7 +23,6 @@ npm run pipeline:auto        # Same, with the quality gate instead of human revi
 npm run pipeline:scrape      # Scrape events from all sources
 npm run pipeline:curate      # AI curation with Claude
 npm run pipeline:publish     # Write edition JSON to src/content/editions/
-npm run agents               # Alternative multi-agent pipeline
 npm test                     # Run tests (vitest)
 npx tsc --noEmit             # Type check
 ```
@@ -57,7 +56,7 @@ Scrapers (6 sources, ~1000 events) + review scrapers (4 sources, best effort)
 ### Key Architectural Decisions
 
 - **Content collections**: Weekly editions are JSON files in `src/content/editions/` validated by Zod schema in `src/content.config.ts`. Astro's content loader pattern drives all edition pages.
-- **Scraper interface**: Each source implements the `Scraper` base class in `pipeline/src/scrapers/`. Playwright for browser-rendered pages, Cheerio for static HTML. The scrape step fails if fewer than 2 sources return events.
+- **Scraper interface**: Each source implements the `Scraper` base class in `pipeline/src/scrapers/`. All current sources use Playwright. The scrape step fails if fewer than 2 sources return events.
 - **Two-stage curation**: Triage scores and dates every scraped item cheaply; a single editorial call then sees the whole shortlist, so balance across categories and the intro are decided with the full week in view. Both use structured outputs (`messages.parse` + Zod).
 - **The model never supplies facts it could invent**: it refers to events and reviews by `ref` index. URL, image, source and critic quotes are copied from scraped data in `assembleEvents()`. Critic quotes only come from scraped reviews.
 - **Deterministic rules live in `pipeline/src/curation/`**: dedupe and stable ids (`normalize.ts`), category and carry-over caps (`select.ts`), the pre-send quality gate (`quality.ts`), edition memory (`history.ts`), JSON-LD parsing (`enrich.ts`). All unit tested.
@@ -65,7 +64,7 @@ Scrapers (6 sources, ~1000 events) + review scrapers (4 sources, best effort)
 - **Event status**: `status: 'new' | 'ongoing'` is derived from `startDate` when known (new = starts inside the edition window), otherwise from the model. The site and email split into "Estreias da semana" and "Ainda a decorrer".
 - **Edition window**: 7 days starting on the run date (Wednesday to Tuesday). The slug is the ISO week of the run date.
 - **Quality gate**: in auto mode an edition is only published and sent if it has at least 10 events, 3 categories, 3 new events and valid URLs. Otherwise the workflow fails, opens a GitHub issue and sends nothing.
-- **Dual pipeline modes**: Sequential pipeline (`run-pipeline.ts`, used in production) and an experimental multi-agent system (`agents/run-agents.ts`), which does not share the curation rules above.
+- **One pipeline**: `run-pipeline.ts` runs every mode. `--auto` (CI) ends in the quality gate; without it, the run ends in the human review server.
 - **Feedback loop**: `/api/feedback` collects user favorites/dismissals that feed back into future curation.
 - **Email**: React Email components (`src/emails/WeeklyNewsletter.tsx`) rendered to HTML/text via `@react-email/render`. Sent via Resend Broadcasts API targeting a Segment. The subject leads with the top featured event.
 

@@ -77,7 +77,7 @@ npm run newsletter:send      # Enviar newsletter
 ## Stack
 
 - **Frontend**: [Astro](https://astro.build) + [Vercel](https://vercel.com)
-- **Pipeline**: TypeScript + [Playwright](https://playwright.dev) + [Cheerio](https://cheerio.js.org)
+- **Pipeline**: TypeScript + [Playwright](https://playwright.dev)
 - **AI**: [Claude](https://anthropic.com) via `@anthropic-ai/sdk`
 - **Email**: [React Email](https://react.email) + [Resend](https://resend.com)
 

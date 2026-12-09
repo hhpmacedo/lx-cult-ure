@@ -1,8 +1,3 @@
-const MESES = [
-  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
-];
-
 const MESES_CURTOS = [
   'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
   'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
@@ -20,9 +15,4 @@ export function formatDateRange(start: string, end: string): string {
     return `${sDay}–${eDay} ${sMonth} ${s.getFullYear()}`;
   }
   return `${sDay} ${sMonth} – ${eDay} ${eMonth} ${s.getFullYear()}`;
-}
-
-export function formatMonth(date: string): string {
-  const d = new Date(date);
-  return `${MESES[d.getMonth()]} ${d.getFullYear()}`;
 }
