@@ -95,6 +95,14 @@ describe('selectEdition', () => {
     expect(selected.filter((e) => e.featured)).toHaveLength(4);
   });
 
+  it('features a new event over a higher-scored ongoing one', () => {
+    const selected = selectEdition([
+      curated({ id: 'old', aiScore: 95, status: 'ongoing' }),
+      curated({ id: 'fresh', aiScore: 80, status: 'new' }),
+    ]);
+    expect(selected.find((e) => e.featured)?.id).toBe('fresh');
+  });
+
   it('drops low scores and limits carry-overs from the previous edition', () => {
     const events = [
       ...many('artes-visuais', 8, 95),

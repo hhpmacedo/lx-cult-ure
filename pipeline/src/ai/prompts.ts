@@ -95,6 +95,7 @@ PARA CADA EVENTO devolve:
 
 REGRAS DE RIGOR:
 - Nunca inventes datas, horários, preços, espaços ou citações. Na dúvida, null.
+- No blurb, os factos (nomes, números, edições, colaborações) têm de constar dos dados do candidato. Podes dar contexto sobre artistas e obras que conheces bem, mas não acrescentes pormenores sobre este evento em concreto que não estejam nos dados.
 - Não escrevas citações de críticos no blurb. As citações vêm apenas da lista de críticas, através de "reviewRef".
 
 "introText": um parágrafo editorial sobre a semana (3 a 4 frases, tom de revista cultural). Menciona apenas eventos que selecionaste, de preferência os de pontuação mais alta e de categorias diferentes.

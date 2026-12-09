@@ -65,8 +65,11 @@ export function selectEdition(
     selected.push({ ...event, featured: false });
   }
 
+  // Feature one event per category, preferring something that opens this
+  // week over a long-running show readers have had weeks to see.
   for (const category of CATEGORIES) {
-    const top = selected.find((e) => e.category === category);
+    const inCategory = selected.filter((e) => e.category === category);
+    const top = inCategory.find((e) => e.status === 'new') ?? inCategory[0];
     if (top) top.featured = true;
   }
 
