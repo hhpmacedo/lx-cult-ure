@@ -5,6 +5,7 @@ import { assessEdition } from '../curation/quality.js';
 import { parseEventJsonLd } from '../curation/enrich.js';
 import { assembleEvents, buildShortlist } from '../ai/curator.js';
 import { getEditionWindow, isoWeek } from '../lib/week.js';
+import { currentRunStart, parseAgendaLxPrice, toRawEvent } from '../scrapers/agenda-lx.js';
 import type { CuratedEvent, RawEvent, Category, CriticReview } from '../types.js';
 
 function raw(overrides: Partial<RawEvent>): RawEvent {
@@ -222,5 +223,55 @@ describe('assembleEvents', () => {
       '2026-12-15'
     );
     expect(result).toHaveLength(0);
+  });
+});
+
+describe('Agenda LX source', () => {
+  it('reads prices out of the serialized price field', () => {
+    const one = 'a:1:{i:0;a:2:{s:5:"value";s:2:"12";s:11:"description";s:0:"";}}';
+    const range = 'a:1:{i:0;a:2:{s:5:"value";s:5:"22-24";s:11:"description";s:0:"";}}';
+    const many =
+      'a:2:{i:0;a:2:{s:5:"value";s:4:"4,35";s:11:"description";s:1:"a";}i:1;a:2:{s:5:"value";s:5:"29,20";s:11:"description";s:1:"b";}}';
+    expect(parseAgendaLxPrice('free', '')).toBe('Gratuito');
+    expect(parseAgendaLxPrice('value', one)).toBe('12€');
+    expect(parseAgendaLxPrice('value', range)).toBe('22€–24€');
+    expect(parseAgendaLxPrice('value', many)).toBe('4,35€–29,2€');
+    expect(parseAgendaLxPrice('unknown', '')).toBeUndefined();
+  });
+
+  it('finds the start of the current run, ignoring past years', () => {
+    const occurrences = ['2018-11-06', '2018-11-07', '2026-12-02', '2026-12-03', '2026-12-09'];
+    expect(currentRunStart(occurrences, '2026-12-09')).toBe('2026-12-02');
+    expect(currentRunStart(['2026-12-11'], '2026-12-11')).toBe('2026-12-11');
+  });
+
+  it('maps an API item to a raw event with structured dates', () => {
+    const event = toRawEvent(
+      {
+        id: 1,
+        title: { rendered: 'Quem matou Edgar Allan Poe &#8211; estreia' },
+        subtitle: '',
+        description: ['Uma pe&ccedil;a <b>nova</b>.'],
+        venue: { sl: { name: 'São Luiz Teatro Municipal' } },
+        categories_name_list: { teatro: { name: 'teatro' } },
+        featured_media_large: 'https://www.agendalx.pt/i.jpg',
+        link: 'https://www.agendalx.pt/events/event/poe/',
+        string_dates: '9 dezembro a 20 dezembro 2026',
+        occurences: ['2026-12-09', '2026-12-10'],
+        StartDate: '2026-12-09',
+        LastDate: '2026-12-20',
+        price_cat: 'free',
+      },
+      'now'
+    );
+    expect(event).toMatchObject({
+      title: 'Quem matou Edgar Allan Poe – estreia',
+      venue: 'São Luiz Teatro Municipal',
+      startDate: '2026-12-09',
+      endDate: '2026-12-20',
+      priceText: 'Gratuito',
+      category: 'teatro',
+      source: 'agenda-lx',
+    });
   });
 });

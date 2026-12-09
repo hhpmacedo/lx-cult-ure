@@ -1,10 +1,8 @@
 import type { Scraper } from '../types.js';
+import { AgendaLxScraper } from './agenda-lx.js';
 import { CartazCulturalScraper } from './cartaz-cultural.js';
 import { TimeOutLisboaScraper } from './timeout-lisboa.js';
-import { VisitLisboaScraper } from './visit-lisboa.js';
 import { EventbriteLisboaScraper } from './eventbrite-lisboa.js';
-import { LisboaLiveScraper } from './lisboa-live.js';
-import { FeverLisboaScraper } from './fever-lisboa.js';
 
 /**
  * Registry of all available scrapers.
@@ -12,12 +10,10 @@ import { FeverLisboaScraper } from './fever-lisboa.js';
  */
 export function getAllScrapers(): Scraper[] {
   return [
+    new AgendaLxScraper(),
     new CartazCulturalScraper(),
     new TimeOutLisboaScraper(),
-    new VisitLisboaScraper(),
     new EventbriteLisboaScraper(),
-    new LisboaLiveScraper(),
-    new FeverLisboaScraper(),
   ];
 }
 

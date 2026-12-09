@@ -135,7 +135,8 @@ async function stepCurate(config: PipelineConfig) {
   console.log(`Eventos em bruto: ${rawEvents.length}`);
 
   const reviewsPath = join(config.cacheDir, 'reviews.json');
-  const reviews: CriticReview[] = existsSync(reviewsPath)
+  const reviews: CriticReview[] =
+    process.argv.includes('--reviews') && existsSync(reviewsPath)
     ? JSON.parse(readFileSync(reviewsPath, 'utf-8'))
     : [];
 
@@ -229,6 +230,9 @@ async function main() {
   switch (step) {
     case 'scrape':
       await stepScrape(config);
+      break;
+
+    case 'reviews':
       await stepReviews(config);
       break;
 
@@ -249,7 +253,9 @@ async function main() {
       const autoMode = process.argv.includes('--auto');
       console.log(`\nA executar pipeline ${autoMode ? 'automático' : 'completo'}...\n`);
       await stepScrape(config);
-      if (!process.argv.includes('--no-reviews')) {
+      // Opt-in: the review scrapers currently return mostly non-review
+      // articles, which would be worse than no quotes at all.
+      if (process.argv.includes('--reviews')) {
         await stepReviews(config);
       }
       await stepCurate(config);

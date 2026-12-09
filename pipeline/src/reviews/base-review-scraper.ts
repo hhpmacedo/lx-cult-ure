@@ -1,4 +1,5 @@
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
+import { launchBrowser } from '../lib/browser.js';
 import type { CriticReview, ReviewScraper } from '../types.js';
 
 /**
@@ -15,15 +16,8 @@ export abstract class BaseReviewScraper implements ReviewScraper {
   protected page: Page | null = null;
 
   async init(): Promise<void> {
-    this.browser = await chromium.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    });
-    const context = await this.browser.newContext({
-      userAgent:
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-      locale: 'pt-PT',
-    });
+    const { browser, context } = await launchBrowser();
+    this.browser = browser;
     this.page = await context.newPage();
   }
 

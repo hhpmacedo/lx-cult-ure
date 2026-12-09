@@ -21,7 +21,7 @@ Uma newsletter semanal que reúne os melhores eventos culturais de Lisboa — da
 Scraping (6 fontes) → Curadoria AI (Claude) → Revisão → Publicação → Newsletter
 ```
 
-1. **Scraping** — Recolha automática de eventos de 6 fontes lisboetas (Time Out, Fever, Eventbrite, Visit Lisboa, Cartaz Cultural, Lisboa Live)
+1. **Scraping** — Recolha automática de eventos da Agenda Cultural de Lisboa (API), Cartaz Cultural, Time Out e Eventbrite
 2. **Curadoria AI** — O Claude analisa ~1000 eventos e seleciona 15-25 dos melhores, excluindo eventos turísticos
 3. **Publicação** — Edição semanal publicada no site como página estática (Astro + Vercel)
 4. **Newsletter** — Envio automático via Resend para subscritores

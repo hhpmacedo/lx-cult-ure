@@ -21,6 +21,7 @@ npx playwright install chromium  # Install browser for scrapers
 npm run pipeline             # Full pipeline: scrape → curate → review → publish
 npm run pipeline:auto        # Same, with the quality gate instead of human review (CI)
 npm run pipeline:scrape      # Scrape events from all sources
+npm run pipeline:reviews     # Scrape critic reviews (experimental, opt-in)
 npm run pipeline:curate      # AI curation with Claude
 npm run pipeline:publish     # Write edition JSON to src/content/editions/
 npm test                     # Run tests (vitest)
@@ -41,8 +42,8 @@ npm run newsletter:send      # Send production newsletter
 ### Data Flow
 
 ```
-Scrapers (6 sources, ~1000 events) + review scrapers (4 sources, best effort)
-  → .cache/raw-events.json, .cache/reviews.json
+Sources (Agenda LX API + 3 scraped sites, ~450 events)
+  → .cache/raw-events.json
   → Curator (pipeline/src/ai/curator.ts):
       dedupe → triage (Sonnet, 80/batch, no prose) → shortlist (top 20 per category)
       → enrich shortlist from detail-page JSON-LD → one editorial pass (Opus)
@@ -56,7 +57,8 @@ Scrapers (6 sources, ~1000 events) + review scrapers (4 sources, best effort)
 ### Key Architectural Decisions
 
 - **Content collections**: Weekly editions are JSON files in `src/content/editions/` validated by Zod schema in `src/content.config.ts`. Astro's content loader pattern drives all edition pages.
-- **Scraper interface**: Each source implements the `Scraper` base class in `pipeline/src/scrapers/`. All current sources use Playwright. The scrape step fails if fewer than 2 sources return events.
+- **Sources**: Each source implements the `Scraper` interface in `pipeline/src/scrapers/`. The primary one is `agenda-lx.ts`, the city council's agenda, read from its public JSON API (structured dates, venue, price, image; ~300 events a week). Cartaz Cultural, Time Out and Eventbrite are scraped with Playwright and return titles with little structure. The scrape step fails if fewer than 2 sources return events.
+- **Critic reviews are opt-in** (`--reviews`): a live check showed the review scrapers return mostly non-review articles, so they stay out of the default run.
 - **Two-stage curation**: Triage scores and dates every scraped item cheaply; a single editorial call then sees the whole shortlist, so balance across categories and the intro are decided with the full week in view. Both use structured outputs (`messages.parse` + Zod).
 - **The model never supplies facts it could invent**: it refers to events and reviews by `ref` index. URL, image, source and critic quotes are copied from scraped data in `assembleEvents()`. Critic quotes only come from scraped reviews.
 - **Deterministic rules live in `pipeline/src/curation/`**: dedupe and stable ids (`normalize.ts`), category and carry-over caps (`select.ts`), the pre-send quality gate (`quality.ts`), edition memory (`history.ts`), JSON-LD parsing (`enrich.ts`). All unit tested.
@@ -80,6 +82,6 @@ Four fixed categories: `artes-performativas`, `artes-visuais`, `literatura`, `mu
 
 - UI and content are in **Portuguese**; code and comments are in **English**.
 - Edition files are named by ISO week: `src/content/editions/{weekId}.json`.
-- The weekly pipeline runs automatically via GitHub Actions every Wednesday at 6am UTC. The newsletter is only sent when the run commits a new or changed edition.
+- The weekly pipeline runs automatically via GitHub Actions every Wednesday at 6am UTC. The newsletter is only sent when the run commits a new or changed edition. Run the workflow manually with `dry_run` to get the edition and email preview as artifacts without committing or sending.
 - Environment variables: `RESEND_API_KEY`, `RESEND_SEGMENT_ID`, `ANTHROPIC_API_KEY`.
 - Both root and `pipeline/` need their own `.env` file with the relevant keys.

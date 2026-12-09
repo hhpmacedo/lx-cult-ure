@@ -6,6 +6,7 @@
   "scripts": {
     "pipeline": "tsx src/run-pipeline.ts",
     "pipeline:scrape": "tsx src/run-pipeline.ts scrape",
+    "pipeline:reviews": "tsx src/run-pipeline.ts reviews",
     "pipeline:curate": "tsx src/run-pipeline.ts curate",
     "pipeline:review": "tsx src/run-pipeline.ts review",
     "pipeline:publish": "tsx src/run-pipeline.ts publish",

@@ -11,6 +11,10 @@ on:
         description: 'Send the newsletter even if the edition file did not change'
         type: boolean
         default: false
+      dry_run:
+        description: 'Build the edition and email preview as artifacts. No commit, no send.'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -56,8 +60,25 @@ jobs:
       - name: Health check
         run: cd pipeline && npm run health
 
+      # Dry run: everything above ran for real, but nothing leaves this job.
+      - name: Render email preview (dry run)
+        if: inputs.dry_run
+        run: npm run newsletter:preview
+
+      - name: Upload edition and preview (dry run)
+        if: inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-edition
+          path: |
+            src/content/editions/
+            dist/newsletter-preview.html
+            pipeline/.cache/raw-events.json
+            pipeline/.cache/curated-events.json
+
       - name: Commit new edition
         id: commit
+        if: ${{ !inputs.dry_run }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -73,7 +94,7 @@ jobs:
       # Only send when this run produced a new or changed edition, so a re-run
       # cannot mail the same issue twice.
       - name: Send newsletter
-        if: steps.commit.outputs.published == 'true' || inputs.send
+        if: ${{ !inputs.dry_run && (steps.commit.outputs.published == 'true' || inputs.send) }}
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
@@ -81,7 +102,7 @@ jobs:
 
       # A silent failure means subscribers get nothing and nobody knows.
       - name: Open issue on failure
-        if: failure()
+        if: ${{ failure() && !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

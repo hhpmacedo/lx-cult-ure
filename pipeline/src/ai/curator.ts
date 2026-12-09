@@ -144,6 +144,8 @@ async function triage(
       desc: e.rawDescription?.slice(0, 300) || '',
       venue: e.venue || '',
       date: e.dateText || '',
+      startDate: e.startDate || '',
+      endDate: e.endDate || '',
       time: e.timeText || '',
       price: e.priceText || '',
       category: e.category || '',
@@ -237,9 +239,18 @@ export function assembleEvents(
     used.add(e.ref);
 
     const details = item.details;
+    // Trust order: the source's own structured dates, then the detail page,
+    // then what the models read out of free text.
     const startDate =
-      details?.startDate || isoDay(e.startDate) || isoDay(item.triage.startDate);
-    const endDate = details?.endDate || isoDay(e.endDate) || isoDay(item.triage.endDate);
+      item.raw.startDate ||
+      details?.startDate ||
+      isoDay(e.startDate) ||
+      isoDay(item.triage.startDate);
+    const endDate =
+      item.raw.endDate ||
+      details?.endDate ||
+      isoDay(e.endDate) ||
+      isoDay(item.triage.endDate);
 
     // Outside the edition window: already over, or not started yet.
     if (endDate && endDate < weekStart) continue;
@@ -268,7 +279,7 @@ export function assembleEvents(
       endDate,
       status,
       time: e.time?.trim() || undefined,
-      price: e.price?.trim() || details?.price || undefined,
+      price: e.price?.trim() || item.raw.priceText || details?.price || undefined,
       blurb: e.blurb.trim(),
       criticSource: quotable
         ? REVIEW_SOURCE_NAMES[quotable.source] || quotable.source
@@ -320,7 +331,10 @@ export async function curateEvents(
   }
 
   if (options.enrich !== false) {
-    const details = await enrichEvents(shortlist.map((s) => s.raw));
+    // Sources with structured dates (the Agenda LX API) need no detail fetch.
+    const details = await enrichEvents(
+      shortlist.filter((s) => !s.raw.startDate).map((s) => s.raw)
+    );
     for (const item of shortlist) item.details = details.get(item.raw.url);
   }
 
@@ -335,8 +349,8 @@ export async function curateEvents(
       venue: item.details?.venue || item.raw.venue || '',
       neighborhood: item.raw.neighborhood || '',
       dateText: item.raw.dateText || '',
-      startDate: item.details?.startDate || item.triage.startDate || null,
-      endDate: item.details?.endDate || item.triage.endDate || null,
+      startDate: item.raw.startDate || item.details?.startDate || item.triage.startDate || null,
+      endDate: item.raw.endDate || item.details?.endDate || item.triage.endDate || null,
       time: item.raw.timeText || '',
       price: item.details?.price || item.raw.priceText || '',
       category: item.triage.category,

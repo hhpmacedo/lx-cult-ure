@@ -4,6 +4,9 @@ export interface RawEvent {
   venue?: string;
   neighborhood?: string;
   dateText?: string;
+  /** YYYY-MM-DD, only when the source publishes structured dates. */
+  startDate?: string;
+  endDate?: string;
   timeText?: string;
   priceText?: string;
   category?: string;
