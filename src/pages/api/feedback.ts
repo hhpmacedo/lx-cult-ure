@@ -3,15 +3,33 @@ import { put, get } from '@vercel/blob';
 
 export const prerender = false;
 
+const ACTIONS = new Set(['favorite', 'unfavorite', 'dismiss', 'undismiss']);
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
 
+    // Anyone can post here, and the data ends up in the curation prompt,
+    // so accept only well-formed signals and stamp the time server-side.
+    const valid =
+      typeof body?.eventId === 'string' &&
+      /^[\w-]{1,40}$/.test(body.eventId) &&
+      ACTIONS.has(body?.action) &&
+      typeof body?.editionSlug === 'string' &&
+      /^\d{4}-W\d{2}$/.test(body.editionSlug);
+
+    if (!valid) {
+      return new Response(JSON.stringify({ error: 'Invalid signal' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     const signal = {
       eventId: body.eventId,
       action: body.action,
-      editionSlug: body.editionSlug || '',
-      timestamp: body.timestamp || new Date().toISOString(),
+      editionSlug: body.editionSlug,
+      timestamp: new Date().toISOString(),
     };
 
     const line = JSON.stringify(signal) + '\n';

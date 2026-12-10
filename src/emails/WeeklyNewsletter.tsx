@@ -92,7 +92,9 @@ function formatDateRange(start: string, end: string): string {
   const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
   const s = new Date(start);
   const e = new Date(end);
-  return `${s.getDate()}–${e.getDate()} ${months[s.getMonth()]} ${s.getFullYear()}`;
+  return s.getMonth() === e.getMonth()
+    ? `${s.getDate()}–${e.getDate()} ${months[s.getMonth()]} ${s.getFullYear()}`
+    : `${s.getDate()} ${months[s.getMonth()]} – ${e.getDate()} ${months[e.getMonth()]} ${e.getFullYear()}`;
 }
 
 // --- Components ---
@@ -116,7 +118,7 @@ export default function WeeklyNewsletter({
           fallbackFontFamily="Helvetica"
         />
       </Head>
-      <Preview>LX Cult(ure) — Semana {edition.weekNumber}: {dateRange}</Preview>
+      <Preview>{edition.introText.slice(0, 140)}</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
           {/* Header */}

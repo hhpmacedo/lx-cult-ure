@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EditionHeader from '../components/EditionHeader.astro';
-import CategorySection from '../components/CategorySection.astro';
+import EditionView from '../components/EditionView.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
-import type { Category } from '../lib/types';
 import EventActionsScript from '../components/EventActionsScript.astro';
 
 const editions = await getCollection('editions');
@@ -16,34 +14,38 @@ if (!latest) {
 }
 
 const edition = latest.data;
-
-const categories: Category[] = [
-  'artes-performativas',
-  'artes-visuais',
-  'literatura',
-  'musica-noite',
-];
-
-const eventsByCategory = categories
-  .map((cat) => ({
-    category: cat,
-    events: edition.events.filter((e) => e.category === cat),
-  }))
-  .filter((group) => group.events.length > 0);
 ---
 
-<BaseLayout title={`LX Cult(ure) — Semana ${edition.weekNumber}, ${edition.year}`}>
-  <EditionHeader
-    weekNumber={edition.weekNumber}
-    year={edition.year}
-    dateRange={edition.dateRange}
-    introText={edition.introText}
-  />
+<BaseLayout title={`LX Cult(ure) — Semana ${edition.weekNumber}, ${edition.year}`} ogImage={`/og/${edition.slug}.png`}>
+  <!-- The site is static, so only the browser knows if this edition is out of date. -->
+  <div class="container">
+    <p class="stale-notice" id="stale-notice" data-edition-end={edition.dateRange.end} hidden>
+      Esta é a edição mais recente, mas as datas já passaram. A próxima está a caminho.
+    </p>
+  </div>
 
-  {eventsByCategory.map(({ category, events }) => (
-    <CategorySection category={category} events={events} />
-  ))}
-
+  <EditionView edition={edition} />
   <SubscribeForm />
   <EventActionsScript />
 </BaseLayout>
+
+<script>
+  const notice = document.getElementById('stale-notice');
+  const end = notice?.dataset.editionEnd;
+  if (notice && end) {
+    const graceDays = 2;
+    const expires = new Date(`${end}T23:59:59`);
+    expires.setDate(expires.getDate() + graceDays);
+    if (Date.now() > expires.getTime()) notice.hidden = false;
+  }
+</script>
+
+<style>
+  .stale-notice {
+    margin-top: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    border-left: 5px solid var(--cor-amarelo);
+    background: var(--cor-branco);
+    font-size: 0.95rem;
+  }
+</style>
