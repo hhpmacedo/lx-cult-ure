@@ -1,0 +1,76 @@
+---
+import EditionHeader from './EditionHeader.astro';
+import CategorySection from './CategorySection.astro';
+import type { Category, Edition } from '../lib/types';
+
+interface Props {
+  edition: Edition;
+}
+
+const { edition } = Astro.props;
+
+const categories: Category[] = [
+  'artes-performativas',
+  'artes-visuais',
+  'literatura',
+  'musica-noite',
+];
+
+const groupByCategory = (status: 'new' | 'ongoing') =>
+  categories
+    .map((category) => ({
+      category,
+      events: edition.events.filter(
+        (e) => e.category === category && (e.status === 'ongoing' ? 'ongoing' : 'new') === status
+      ),
+    }))
+    .filter((group) => group.events.length > 0);
+
+const sections = [
+  { heading: 'Estreias da semana', modifier: '', groups: groupByCategory('new') },
+  { heading: 'Ainda a decorrer', modifier: 'section-heading--ongoing', groups: groupByCategory('ongoing') },
+].filter((section) => section.groups.length > 0);
+---
+
+<div data-edition-slug={edition.slug}>
+  <EditionHeader
+    weekNumber={edition.weekNumber}
+    year={edition.year}
+    dateRange={edition.dateRange}
+    introText={edition.introText}
+  />
+
+  {sections.map((section) => (
+    <div class="section-group">
+      <div class="container">
+        <h2 class={`section-heading ${section.modifier}`}>{section.heading}</h2>
+      </div>
+      {section.groups.map(({ category, events }) => (
+        <CategorySection category={category} events={events} />
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .section-heading {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-bottom: var(--space-md);
+    border-bottom: 3px solid var(--cor-texto);
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-heading--ongoing {
+    border-bottom-color: var(--cor-borda);
+    color: #666;
+  }
+
+  .section-group {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+</style>

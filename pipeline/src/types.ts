@@ -4,6 +4,9 @@ export interface RawEvent {
   venue?: string;
   neighborhood?: string;
   dateText?: string;
+  /** YYYY-MM-DD, only when the source publishes structured dates. */
+  startDate?: string;
+  endDate?: string;
   timeText?: string;
   priceText?: string;
   category?: string;
@@ -33,6 +36,8 @@ export interface CuratedEvent {
   venue: string;
   venueNeighborhood: string;
   dates: string;
+  startDate?: string; // YYYY-MM-DD, when known
+  endDate?: string;
   time?: string;
   price?: string;
   blurb: string;
@@ -40,6 +45,7 @@ export interface CuratedEvent {
   criticQuote?: string;
   originalUrl?: string;
   imageUrl?: string;
+  source?: string; // scraper id the event came from
   tags: string[];
   aiScore: number;
   featured: boolean;

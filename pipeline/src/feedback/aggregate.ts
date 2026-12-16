@@ -37,15 +37,27 @@ export async function buildFeedbackContext(
   const lines = text.trim().split('\n').filter(Boolean);
   if (lines.length < 5) return null; // not enough data to be useful
 
-  const signals: FeedbackSignal[] = lines.map((line) => JSON.parse(line));
+  const signals: FeedbackSignal[] = [];
+  for (const line of lines) {
+    try {
+      signals.push(JSON.parse(line));
+    } catch {
+      // Skip malformed lines rather than lose the whole feedback file.
+    }
+  }
 
-  // Count net favorites per eventId
+  // Count net favorites per event. Older editions used per-edition ids
+  // (evt-001 meant a different event every week), so signals are keyed by
+  // edition + id to avoid crediting the wrong event.
+  const signalKey = (slug: string, id: string) => `${slug}:${id}`;
   const eventNet = new Map<string, number>();
   for (const s of signals) {
+    if (!s.eventId || !s.editionSlug) continue;
     const delta =
       s.action === 'favorite' || s.action === 'undismiss' ? 1 :
       s.action === 'unfavorite' || s.action === 'dismiss' ? -1 : 0;
-    eventNet.set(s.eventId, (eventNet.get(s.eventId) || 0) + delta);
+    const key = signalKey(s.editionSlug, s.eventId);
+    eventNet.set(key, (eventNet.get(key) || 0) + delta);
   }
 
   // Load past editions to map eventIds to venues/categories
@@ -61,7 +73,7 @@ export async function buildFeedbackContext(
     for (const file of files) {
       const edition = JSON.parse(readFileSync(join(editionsDir, file), 'utf-8'));
       for (const event of edition.events || []) {
-        const net = eventNet.get(event.id) || 0;
+        const net = eventNet.get(signalKey(edition.slug, event.id)) || 0;
         if (net !== 0) {
           venueNet.set(event.venue, (venueNet.get(event.venue) || 0) + net);
           categoryNet.set(event.category, (categoryNet.get(event.category) || 0) + net);

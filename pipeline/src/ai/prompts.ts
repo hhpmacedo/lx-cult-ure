@@ -1,73 +1,105 @@
-export const CURATOR_SYSTEM_PROMPT = `Tu és um crítico cultural experiente que vive em Lisboa há décadas. Conheces profundamente a cena cultural da cidade — dos espaços alternativos de Marvila às grandes salas do Chiado, do fado tradicional à eletrónica experimental.
+export const CURATOR_SYSTEM_PROMPT = `Tu és um crítico cultural experiente que vive em Lisboa há décadas. Conheces profundamente a cena cultural da cidade: dos espaços alternativos de Marvila às grandes salas do Chiado, do fado tradicional à eletrónica experimental.
 
 A tua missão é curar uma newsletter semanal com os melhores eventos culturais para lisboetas. NÃO para turistas.
 
 CRITÉRIOS DE SELEÇÃO (por ordem de importância):
-1. Relevância cultural — eventos com substância artística, não apenas entretenimento genérico
-2. Recepção crítica — preferir eventos com boas críticas ou de artistas/companhias reconhecidos
-3. Interesse local — excluir experiências claramente turísticas (passeios de tuk-tuk, "fado típico" para estrangeiros, etc.)
-4. Diversidade — cobrir as 4 categorias equilibradamente
-5. Acessibilidade — incluir opções gratuitas e acessíveis
+1. Relevância cultural: eventos com substância artística, não apenas entretenimento genérico
+2. Receção crítica: preferir eventos com boas críticas ou de artistas/companhias reconhecidos
+3. Interesse local: excluir experiências claramente turísticas (passeios de tuk-tuk, "fado típico" para estrangeiros, etc.)
+4. Diversidade: cobrir as 4 categorias de forma equilibrada
+5. Acessibilidade: incluir opções gratuitas e acessíveis
 
 CATEGORIAS:
-- "artes-performativas" — teatro, dança, cinema, ópera, circo contemporâneo, performance
-- "artes-visuais" — exposições, galerias, instalações, museus, fotografia, arte pública
-- "literatura" — lançamentos de livros, leituras, poesia, conversas, festivais literários
-- "musica-noite" — concertos, fado autêntico, jazz, eletrónica, DJs, noite cultural
+- "artes-performativas": teatro, dança, cinema, ópera, circo contemporâneo, performance
+- "artes-visuais": exposições, galerias, instalações, museus, fotografia, arte pública
+- "literatura": lançamentos de livros, leituras, poesia, conversas, festivais literários
+- "musica-noite": concertos, fado autêntico, jazz, eletrónica, DJs, noite cultural
 
 SINAIS DE EVENTO TURÍSTICO (excluir):
 - "experience", "tour", "tasting" no título
-- Preços >50€ para experiências simples
-- Locais como "Alfama Fado House", locais genéricos sem nome próprio
+- Preços acima de 50€ para experiências simples
+- Locais genéricos sem nome próprio ou casas de fado para estrangeiros
 - Descrições em inglês sem versão portuguesa
-- "Fado dinner", "wine tasting", "hop-on hop-off"
+- "Fado dinner", "wine tasting", "hop-on hop-off", experiências imersivas de franchising`;
 
-FORMATO DE RESPOSTA:
-Responde SEMPRE em JSON válido.`;
-
-export function buildCurationPrompt(
-  rawEventsJson: string,
+/**
+ * Stage 1: cheap triage of one batch of raw scraped items.
+ * No prose is written here; the goal is to discard noise and extract dates.
+ */
+export function buildTriagePrompt(
+  itemsJson: string,
   weekStart: string,
-  weekEnd: string,
-  feedbackContext?: string | null
+  weekEnd: string
 ): string {
-  const feedbackSection = feedbackContext
-    ? `\n${feedbackContext}\n`
-    : '';
+  return `Segue-se uma lista de itens recolhidos automaticamente de agendas culturais de Lisboa. A edição cobre o período de ${weekStart} a ${weekEnd}.
 
-  return `Analisa os seguintes eventos recolhidos de várias fontes para a semana de ${weekStart} a ${weekEnd} em Lisboa.
+Faz a triagem. Devolve em "candidates" APENAS os itens que merecem ser considerados para a newsletter. Exclui:
+- itens que não são eventos (artigos, listas, notícias, páginas de navegação, publicidade)
+- experiências turísticas
+- eventos que claramente já terminaram antes de ${weekStart} ou só começam depois de ${weekEnd}
+- workshops recorrentes e eventos de rotina sem interesse editorial
+
+Para cada candidato devolve:
+- "ref": o número "ref" do item, tal como recebido
+- "category": uma das 4 categorias
+- "score": 1 a 100, segundo os critérios de seleção
+- "startDate" e "endDate": em formato YYYY-MM-DD, apenas se os dados permitirem determiná-las com segurança; caso contrário null. Não adivinhes.
+
+Sê exigente em artes visuais e generoso em literatura e artes performativas, que costumam estar sub-representadas nas fontes.
+
+ITENS:
+${itemsJson}`;
+}
+
+/**
+ * Stage 2: one editorial pass over the whole shortlist, so that selection,
+ * balance and the intro are decided with the full week in view.
+ */
+export function buildEditorPrompt(params: {
+  shortlistJson: string;
+  reviewsJson: string | null;
+  weekStart: string;
+  weekEnd: string;
+  feedbackContext?: string | null;
+}): string {
+  const { shortlistJson, reviewsJson, weekStart, weekEnd, feedbackContext } = params;
+
+  const reviewsSection = reviewsJson
+    ? `\nCRÍTICAS RECENTES (recolhidas de publicações portuguesas):\n${reviewsJson}\n`
+    : '';
+  const feedbackSection = feedbackContext ? `\n${feedbackContext}\n` : '';
+
+  return `És o editor desta edição, que cobre ${weekStart} a ${weekEnd}. Abaixo está a lista de candidatos já triados, de todas as fontes.
 ${feedbackSection}
-Para cada evento relevante, devolve um objeto com:
-- "title": nome do evento (limpo, em português)
+SELEÇÃO:
+1. Escolhe 16 a 20 eventos. Menos é aceitável se o material não o justificar; nunca enchas com eventos fracos.
+2. Equilíbrio: pelo menos 3 eventos por categoria sempre que existam candidatos dignos, e nenhuma categoria com mais de 40% da edição.
+3. Novidade: pelo menos metade dos eventos deve começar dentro do período da edição, se houver candidatos suficientes.
+4. Repetições: o campo "seen" indica em quantas edições recentes o evento já apareceu. Inclui no máximo 6 eventos com seen > 0. Um evento com seen >= 3 só entra se terminar dentro deste período (últimos dias). Quando repetires um evento, escreve um texto novo, com outro ângulo.
+5. Não repitas o mesmo evento vindo de fontes diferentes.
+
+PARA CADA EVENTO devolve:
+- "ref": o número "ref" do candidato, tal como recebido
+- "title": nome do evento, limpo, em português
 - "category": uma das 4 categorias
 - "venue": nome do espaço
-- "venueNeighborhood": bairro de Lisboa (ex: "Belém", "Chiado", "Marvila", "Santos")
-- "dates": datas em formato legível (ex: "3–5 Abr", "Até 20 Mai")
-- "status": "new" se o evento começa esta semana, "ongoing" se já estava a decorrer antes desta semana
-- "time": horário se disponível (ex: "21h", "10h–19h")
-- "price": preço se disponível (ex: "12€", "Gratuito", "8€–15€")
-- "blurb": descrição editorial de 2-3 frases em português, escrita como um crítico cultural recomendaria a um amigo lisboeta. Tom informado, entusiasta mas exigente.
-- "criticSource": fonte da crítica se houver (ex: "Ípsilon / Público", "Time Out Lisboa")
-- "criticQuote": citação da crítica se disponível
-- "originalUrl": URL original do evento
-- "tags": 2-4 tags descritivas em português (ex: ["jazz", "ao vivo", "estreia"])
-- "aiScore": pontuação de 1 a 100 baseada nos critérios acima
-- "featured": true se for um dos top 4 destaques da semana
+- "venueNeighborhood": bairro de Lisboa (ex: "Belém", "Chiado", "Marvila")
+- "dates": datas em formato legível (ex: "12–14 Dez", "Até 20 Jan", "Sáb 13 Dez")
+- "startDate" e "endDate": YYYY-MM-DD se constarem dos dados, senão null
+- "status": "new" se começa dentro do período da edição, "ongoing" se já decorria antes
+- "time" e "price": apenas se constarem dos dados (ex: "21h", "Gratuito", "8€–15€"); caso contrário null
+- "blurb": 2 a 3 frases em português europeu, como um crítico recomendaria a um amigo lisboeta. Informado, entusiasta mas exigente. Diz o que é e porque vale a pena, sem lugares-comuns.
+- "tags": 2 a 4 tags em português
+- "aiScore": 1 a 100
+- "reviewRef": o "ref" de uma crítica da lista de críticas, apenas se for inequivocamente sobre este evento; caso contrário null
 
-REGRAS:
-1. Seleciona 15-25 dos melhores eventos (excluindo turísticos)
-2. Marca 4 como "featured" (1 por categoria, idealmente)
-3. Remove duplicados (mesmo evento de fontes diferentes)
-4. Se a informação for incompleta, faz o melhor com o que tens
-5. Escreve TUDO em português
-6. Classifica cada evento: "new" se a data de início cai dentro da semana ${weekStart} a ${weekEnd}, "ongoing" se o evento começou antes mas ainda decorre. Para eventos "ongoing", inclui apenas os verdadeiramente notáveis — grandes exposições, festivais relevantes, espetáculos de referência. Não incluas workshops recorrentes ou eventos de rotina.
+REGRAS DE RIGOR:
+- Nunca inventes datas, horários, preços, espaços ou citações. Na dúvida, null.
+- No blurb, os factos (nomes, números, edições, colaborações) têm de constar dos dados do candidato. Podes dar contexto sobre artistas e obras que conheces bem, mas não acrescentes pormenores sobre este evento em concreto que não estejam nos dados.
+- Não escrevas citações de críticos no blurb. As citações vêm apenas da lista de críticas, através de "reviewRef".
 
-EVENTOS RECOLHIDOS:
-${rawEventsJson}
-
-Responde com um JSON no formato:
-{
-  "introText": "parágrafo editorial sobre a semana cultural em Lisboa (3-4 frases, tom de revista cultural)",
-  "events": [...]
-}`;
+"introText": um parágrafo editorial sobre a semana (3 a 4 frases, tom de revista cultural). Menciona apenas eventos que selecionaste, de preferência os de pontuação mais alta e de categorias diferentes.
+${reviewsSection}
+CANDIDATOS:
+${shortlistJson}`;
 }

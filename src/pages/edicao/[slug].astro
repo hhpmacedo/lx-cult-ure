@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EditionHeader from '../../components/EditionHeader.astro';
-import CategorySection from '../../components/CategorySection.astro';
+import EditionView from '../../components/EditionView.astro';
 import SubscribeForm from '../../components/SubscribeForm.astro';
-import type { Category } from '../../lib/types';
 import EventActionsScript from '../../components/EventActionsScript.astro';
 
 export async function getStaticPaths() {
@@ -16,84 +14,10 @@ export async function getStaticPaths() {
 }
 
 const { edition } = Astro.props;
-
-const categories: Category[] = [
-  'artes-performativas',
-  'artes-visuais',
-  'literatura',
-  'musica-noite',
-];
-
-const newEvents = edition.events.filter((e: { status?: string }) => e.status !== 'ongoing');
-const ongoingEvents = edition.events.filter((e: { status?: string }) => e.status === 'ongoing');
-
-const newByCategory = categories
-  .map((cat) => ({
-    category: cat,
-    events: newEvents.filter((e: { category: Category }) => e.category === cat),
-  }))
-  .filter((group: { events: unknown[] }) => group.events.length > 0);
-
-const ongoingByCategory = categories
-  .map((cat) => ({
-    category: cat,
-    events: ongoingEvents.filter((e: { category: Category }) => e.category === cat),
-  }))
-  .filter((group: { events: unknown[] }) => group.events.length > 0);
 ---
 
 <BaseLayout title={`LX Cult(ure) — Semana ${edition.weekNumber}, ${edition.year}`} ogImage={`/og/${edition.slug}.png`}>
-  <EditionHeader
-    weekNumber={edition.weekNumber}
-    year={edition.year}
-    dateRange={edition.dateRange}
-    introText={edition.introText}
-  />
-
-  {newByCategory.length > 0 && (
-    <div class="section-group">
-      <div class="container">
-        <h2 class="section-heading">Estreias da semana</h2>
-      </div>
-      {newByCategory.map(({ category, events }: { category: Category; events: any[] }) => (
-        <CategorySection category={category} events={events} />
-      ))}
-    </div>
-  )}
-
-  {ongoingByCategory.length > 0 && (
-    <div class="section-group">
-      <div class="container">
-        <h2 class="section-heading section-heading--ongoing">Ainda a decorrer</h2>
-      </div>
-      {ongoingByCategory.map(({ category, events }: { category: Category; events: any[] }) => (
-        <CategorySection category={category} events={events} />
-      ))}
-    </div>
-  )}
-
+  <EditionView edition={edition} />
   <SubscribeForm />
   <EventActionsScript />
 </BaseLayout>
-
-<style>
-  .section-heading {
-    font-size: clamp(1.3rem, 3vw, 1.8rem);
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding-bottom: var(--space-md);
-    border-bottom: 3px solid var(--cor-texto);
-    margin-bottom: var(--space-lg);
-  }
-
-  .section-heading--ongoing {
-    border-bottom-color: var(--cor-borda);
-    color: #666;
-  }
-
-  .section-group {
-    margin-bottom: var(--space-xl);
-  }
-</style>

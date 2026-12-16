@@ -67,6 +67,7 @@ async function main() {
 
   console.log(`  HTML: ${html.length} caracteres`);
   console.log(`  Texto: ${text.length} caracteres`);
+  console.log(`  Assunto: ${buildSubject(edition)}`);
 
   if (dryRun) {
     // Save HTML to file for preview
@@ -91,7 +92,7 @@ async function main() {
       const result = await resend.emails.send({
         from: 'LX Cult(ure) <newsletter@lxculture.pt>',
         to: testEmail,
-        subject: `[TEST] LX Cult(ure) — Semana ${edition.weekNumber} · ${editionSlug}`,
+        subject: `[TEST] ${buildSubject(edition)}`,
         html,
         text,
       });
@@ -117,7 +118,7 @@ async function main() {
   }
 
   const resend = new Resend(apiKey);
-  const subject = `LX Cult(ure) — Semana ${edition.weekNumber} · ${formatDateRange(edition.dateRange.start, edition.dateRange.end)}`;
+  const subject = buildSubject(edition);
 
   console.log(`\nA enviar para segmento ${segmentId}...`);
   console.log(`Assunto: ${subject}`);
@@ -135,11 +136,45 @@ async function main() {
   console.log(`  Resultado: ${JSON.stringify(result)}`);
 }
 
+interface SubjectEvent {
+  title: string;
+  featured: boolean;
+  aiScore: number;
+  status?: string;
+}
+
+/**
+ * Lead with what is on, not with a week number: the subject line is the
+ * only thing most subscribers read before deciding to open.
+ */
+export function buildSubject(edition: {
+  weekNumber: number;
+  dateRange: { start: string; end: string };
+  events: SubjectEvent[];
+}): string {
+  const range = formatDateRange(edition.dateRange.start, edition.dateRange.end);
+  const ranked = [...edition.events].sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      Number(b.status !== 'ongoing') - Number(a.status !== 'ongoing') ||
+      b.aiScore - a.aiScore
+  );
+  const lead = ranked[0]?.title.replace(/["«»]/g, '').trim();
+  if (!lead) return `LX Cult(ure) · ${range}`;
+
+  const others = edition.events.length - 1;
+  const hook = others > 0 ? `${lead} e mais ${others}` : lead;
+  const subject = `${hook} · ${range}`;
+  return subject.length <= 90 ? subject : `${lead.slice(0, 60).trim()}… · ${range}`;
+}
+
 function formatDateRange(start: string, end: string): string {
   const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
   const s = new Date(start);
   const e = new Date(end);
-  return `${s.getDate()}–${e.getDate()} ${months[s.getMonth()]}`;
+  return s.getMonth() === e.getMonth()
+    ? `${s.getDate()}–${e.getDate()} ${months[s.getMonth()]}`
+    : `${s.getDate()} ${months[s.getMonth()]} – ${e.getDate()} ${months[e.getMonth()]}`;
 }
 
 main().catch((error) => {

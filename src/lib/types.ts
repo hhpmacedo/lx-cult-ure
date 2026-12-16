@@ -25,6 +25,8 @@ export interface CuratedEvent {
   venue: string;
   venueNeighborhood: string;
   dates: string;
+  startDate?: string;
+  endDate?: string;
   time?: string;
   price?: string;
   blurb: string;
@@ -32,6 +34,7 @@ export interface CuratedEvent {
   criticQuote?: string;
   originalUrl?: string;
   imageUrl?: string;
+  source?: string;
   tags: string[];
   aiScore: number;
   featured: boolean;

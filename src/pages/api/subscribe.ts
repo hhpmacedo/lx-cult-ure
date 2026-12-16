@@ -18,23 +18,25 @@ export const POST: APIRoute = async ({ request }) => {
     const segmentId = import.meta.env.RESEND_SEGMENT_ID;
 
     if (!apiKey || !segmentId) {
+      // Do not pretend it worked: the address would be silently lost.
       console.error('Missing RESEND_API_KEY or RESEND_SEGMENT_ID');
       return new Response(
-        JSON.stringify({ message: 'Obrigado! A sua subscrição foi registada.' }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Subscrição temporariamente indisponível. Tente mais tarde.' }),
+        { status: 503, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
     const { Resend } = await import('resend');
     const resend = new Resend(apiKey);
 
-    await resend.contacts.create({
+    const { error } = await resend.contacts.create({
       email,
       segments: [segmentId],
     });
+    if (error) throw new Error(error.message);
 
     return new Response(
-      JSON.stringify({ message: 'Subscrito com sucesso! Verifique o seu email.' }),
+      JSON.stringify({ message: 'Subscrito com sucesso! A próxima edição chega na quarta-feira.' }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (error) {

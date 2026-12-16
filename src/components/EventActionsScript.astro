@@ -101,9 +101,9 @@
    */
   function emitSignal(eventId: string, action: string): void {
     try {
-      // Extract edition slug from URL (e.g., /edicao/2026-W14 → 2026-W14)
-      const slugMatch = window.location.pathname.match(/\/edicao\/([^/]+)/);
-      const editionSlug = slugMatch?.[1] || '';
+      // The edition wrapper carries the slug, so this also works on the homepage.
+      const editionSlug =
+        document.querySelector<HTMLElement>('[data-edition-slug]')?.dataset.editionSlug || '';
 
       const payload = {
         eventId,
