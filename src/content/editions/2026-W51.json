@@ -1,0 +1,73 @@
+{
+  "slug": "2026-W51",
+  "weekNumber": 51,
+  "year": 2026,
+  "dateRange": {
+    "start": "2026-12-14",
+    "end": "2026-12-20"
+  },
+  "introText": "Esta semana, a colheita das fontes automáticas revelou-se particularmente pobre em substância cultural. O que chegou foi quase exclusivamente o catálogo comercial da Fever — cartões-presente, experiências imersivas genéricas, 'ballets de luzes' e museus de ilusões que pouco dizem a quem vive esta cidade pelas suas galerias, salas de concerto e livrarias. Numa semana de dezembro que deveria estar repleta de concertos de Natal, estreias teatrais e exposições de fim de ano, o filtro editorial deixa-nos de mãos quase vazias. Preferimos a honestidade de uma newsletter curta à inflação de eventos que nunca recomendaríamos a um amigo.",
+  "publishedAt": "2026-12-16T16:48:19.156Z",
+  "events": [
+    {
+      "title": "Widowspeak",
+      "category": "musica-noite",
+      "venue": "B.Leza",
+      "venueNeighborhood": "Cais do Sodré",
+      "dates": "8 Abr",
+      "status": "new",
+      "price": "Desde 18€",
+      "blurb": "O duo de Brooklyn traz o seu dream-pop melancólico e hipnótico ao B.Leza, numa noite que promete guitarras lânguidas e a voz vaporosa de Molly Hamilton. É daqueles concertos íntimos que justificam descer ao Cais do Sodré fora da rota do costume — ainda que a data só caia já na primavera, vale marcar no calendário desde já.",
+      "originalUrl": "https://feverup.com/pt/lisboa",
+      "tags": [
+        "dream-pop",
+        "indie",
+        "ao vivo",
+        "concerto"
+      ],
+      "aiScore": 68,
+      "featured": true,
+      "id": "evt-641"
+    },
+    {
+      "title": "Palácio Nacional da Ajuda",
+      "category": "artes-visuais",
+      "venue": "Palácio Nacional da Ajuda",
+      "venueNeighborhood": "Ajuda",
+      "dates": "17 Dez – 9 Mar",
+      "status": "new",
+      "price": "Desde 15€",
+      "blurb": "Um dos últimos palácios reais de Lisboa, com os seus interiores oitocentistas intactos e a Sala de Jantar de Estado que ainda recebe banquetes oficiais. Longe das multidões do verão, dezembro é a altura certa para percorrer com vagar estas salas carregadas de história da monarquia portuguesa.",
+      "originalUrl": "https://feverup.com/m/632427",
+      "tags": [
+        "palácio",
+        "património",
+        "museu",
+        "história"
+      ],
+      "aiScore": 62,
+      "featured": true,
+      "id": "evt-561"
+    },
+    {
+      "title": "Casa-Museu Amália Rodrigues",
+      "category": "musica-noite",
+      "venue": "Casa-Museu Amália Rodrigues",
+      "venueNeighborhood": "São Bento",
+      "dates": "Desde 18 Dez",
+      "status": "new",
+      "price": "Desde 9€",
+      "blurb": "A casa onde a diva do fado viveu meio século mantém-se como um dos lugares mais comovedores de Lisboa — os quartos, os vestidos, os retratos, tudo intacto como se ela tivesse acabado de sair para o Café Luso. Não é propriamente um evento, mas para quem quer reencontrar a raiz do fado longe das casas para turistas, vale cada cêntimo. Uma peregrinação discreta na Rua de São Bento.",
+      "originalUrl": "https://feverup.com/m/101650",
+      "tags": [
+        "fado",
+        "museu",
+        "Amália",
+        "património"
+      ],
+      "aiScore": 62,
+      "featured": false,
+      "id": "evt-1201"
+    }
+  ]
+}
